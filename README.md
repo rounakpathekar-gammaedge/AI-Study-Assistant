@@ -127,3 +127,163 @@ ai-study-assistant/
 ├── requirements.txt
 └── README.md
 ```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/rounakpathekar-gammaedge/AI-Study-Assistant.git
+
+cd AI-Study-Assistant
+```
+
+### 2. Create a Python Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+**Windows:**
+
+```powershell
+.venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Backend Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Never commit your actual `.env` file or API key.
+
+### 5. Run the Backend
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+Interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 6. Run the Frontend
+
+Open another terminal:
+
+```bash
+cd frontend-react
+npm install
+npm run dev
+```
+
+Open the frontend at:
+
+```text
+http://localhost:5173
+```
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/lesson/generate` | Generate a lesson and quiz |
+| POST | `/api/lesson/evaluate` | Evaluate quiz answers |
+| GET | `/api/lesson/` | Retrieve quiz sessions |
+| GET | `/api/lesson/{session_id}/history` | Get quiz attempt history |
+| GET | `/api/lesson/{session_id}/progress` | Get session progress |
+| GET | `/api/lesson/dashboard` | Get dashboard statistics |
+| GET | `/api/lesson/progress` | Get topic-wise progress |
+| DELETE | `/api/lesson/{session_id}` | Delete a quiz session |
+
+## 🧠 LangGraph Workflow
+
+The application uses LangGraph to orchestrate the learning process.
+
+**Lesson Generation Workflow:**
+
+```text
+START
+  |
+  v
+Analyze Topic
+  |
+  v
+Generate Lesson
+  |
+  v
+Generate Quiz
+  |
+  v
+ END
+```
+
+**Quiz Evaluation Workflow:**
+
+```text
+START
+  |
+  v
+Evaluate Answers
+  |
+  v
+Conditional Routing
+  |
+  ├── Score >= 4 --> Success
+  |
+  └── Score < 4 --> Revision
+                         |
+                         v
+                        END
+```
+
+## 💾 Database Design
+
+The application uses SQLite with SQLAlchemy ORM.
+
+### Main Tables
+
+- **quiz_sessions:** Stores generated lessons, topics, difficulty levels, and quiz questions.
+- **quiz_attempts:** Stores submitted answers, scores, feedback, and attempt status.
+
+LangGraph uses a separate SQLite checkpointer database to persist graph execution state.
+
+## 🎯 Project Objectives
+
+- Understand practical implementation of LangGraph workflows.
+- Integrate Large Language Models into real-world applications.
+- Build AI-powered educational workflows.
+- Implement conditional routing and structured outputs.
+- Manage persistent application data using SQLAlchemy.
+- Develop and integrate a full-stack application.
+
+
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
